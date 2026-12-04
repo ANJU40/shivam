@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shivam Mart - eCommerce Website</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./assets/images/logo/favicon.svg" type="image/svg+xml">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="overlay" data-overlay></div>
+
+  <!-- NEWSLETTER MODAL -->
+  <div class="modal" data-modal>
+    <div class="modal-close-overlay" data-modal-overlay></div>
+    <div class="modal-content">
+      <button class="modal-close-btn" data-modal-close aria-label="Close newsletter modal">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="newsletter-img">
+        <img src="./assets/images/newsletter.jpg" alt="Subscribe newsletter" width="400" height="400">
+      </div>
+      <div class="newsletter">
+        <form id="newsletterForm">
+          <div class="newsletter-header">
+            <h3 class="newsletter-title">Subscribe Newsletter.</h3>
+            <p class="newsletter-desc">
+              Subscribe to <b>Shivam Mart</b> to get latest products and discount update.
+            </p>
+          </div>
+          <input type="email" name="email" class="email-field" placeholder="Email Address" required>
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION TOAST -->
+  <div class="notification-toast" data-toast>
+    <button class="toast-close-btn" data-toast-close aria-label="Close notification">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="toast-banner">
+      <img src="./assets/images/products/jewellery-1.svg" alt="Rose Gold Earrings" width="80" height="70" id="toastImg">
+    </div>
+    <div class="toast-detail">
+      <p class="toast-message">Someone in New York just bought</p>
+      <p class="toast-title" id="toastTitle">Rose Gold Earrings</p>
+      <p class="toast-meta">
+        <time datetime="PT2M" id="toastTime">2 Minutes</time> ago
+      </p>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="quickview-modal" data-quickview-modal>
+    <div class="modal-close-overlay" data-quickview-overlay></div>
+    <div class="quickview-content">
+      <button class="modal-close-btn" data-quickview-close aria-label="Close quick view">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="quickview-img-box">
+        <img src="./assets/images/products/jacket-3.svg" alt="Product Preview" id="qvImage">
+      </div>
+      <div class="quickview-info">
+        <span class="qv-category" id="qvCategory">JACKET</span>
+        <h3 class="qv-title" id="qvTitle">Mens Winter Leathers Jackets</h3>
+        <div class="showcase-rating" id="qvRating"></div>
+        <div class="qv-price-box">
+          <span class="qv-price" id="qvPrice">$48.00</span>
+          <del class="qv-old-price" id="qvOldPrice">$75.00</del>
+        </div>
+        <p class="qv-desc" id="qvDesc">Crafted with tailored seams, breathable lining, and everyday versatility designed for effortless seasonal styling.</p>
+        <div class="qv-actions">
+          <button class="add-cart-btn" id="qvAddCartBtn">Add to Cart</button>
+          <button class="qv-wish-btn" id="qvWishBtn" aria-label="Add to wishlist">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART & WISHLIST DRAWER -->
+  <aside class="side-drawer" data-drawer aria-label="Shopping Drawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title" id="drawerTitle">Shopping Bag</h3>
+      <button class="drawer-close-btn" data-drawer-close aria-label="Close drawer">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter">
+      <div class="drawer-payment-options">
+        <div class="drawer-option-group">
+          <label for="drawerCurrencySelect">Pay in</label>
+          <select id="drawerCurrencySelect" aria-label="Payment Currency">
+            <option value="usd">USD ($)</option>
+            <option value="eur">EUR (€)</option>
+            <option value="inr">INR (₹)</option>
+          </select>
+        </div>
+        <div class="drawer-option-group">
+          <label for="paymentMethodSelect">Payment Method</label>
+          <select id="paymentMethodSelect" aria-label="Payment Method">
+            <option value="UPI (GPay / PhonePe / Paytm)">UPI (GPay / PhonePe / Paytm)</option>
+            <option value="Credit / Debit Card">Credit / Debit Card</option>
+            <option value="NetBanking">NetBanking</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+          </select>
+        </div>
+      </div>
+      <div class="drawer-total-row">
+        <span>Total Payable</span>
+        <strong id="drawerSubtotal">$0.00</strong>
+      </div>
+      <button class="btn-newsletter drawer-checkout-btn" id="checkoutBtn">Pay &amp; Checkout</button>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="container">
+        <ul class="header-social-container">
+          <li>
+            <a href="#top" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#top" class="social-link" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M22.162 5.656a8.384 8.384 0 0 1-2.402.658A4.196 4.196 0 0 0 21.6 4c-.82.488-1.719.83-2.656 1.015a4.182 4.182 0 0 0-7.126 3.814 11.874 11.874 0 0 1-8.62-4.37 4.168 4.168 0 0 0-.566 2.103c0 1.45.738 2.731 1.86 3.481a4.168 4.168 0 0 1-1.894-.523v.052a4.185 4.185 0 0 0 3.355 4.101 4.21 4.21 0 0 1-1.89.072A4.185 4.185 0 0 0 7.97 16.65a8.394 8.394 0 0 1-6.191 1.732 11.83 11.83 0 0 0 6.41 1.88c7.693 0 11.9-6.373 11.9-11.9 0-.18-.005-.362-.013-.54a8.496 8.496 0 0 0 2.087-2.165z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#top" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.25a1.25 1.25 0 1 0-2.5 0 1.25 1.25 0 0 0 2.5 0zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#top" class="social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+            </a>
+          </li>
+        </ul>
+
+        <div class="header-alert-news">
+          <p>
+            <b>Free Shipping</b> This Week Order Over - <span data-price="55">$55</span>
+          </p>
+        </div>
+
+        <div class="header-top-actions">
+          <select name="currency" id="currencySelect" aria-label="Currency">
+            <option value="usd">USD $</option>
+            <option value="eur">EUR €</option>
+            <option value="inr">INR ₹</option>
+          </select>
+          <select name="language" id="languageSelect" aria-label="Language">
+            <option value="en-US">English</option>
+            <option value="es-ES">Español</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main" id="top">
+      <div class="container">
+        <a href="#top" class="header-logo">
+          <img src="./assets/images/logo/logo.svg" alt="Shivam Mart logo" width="190" height="32">
+        </a>
+
+        <div class="header-search-container">
+          <input type="search" name="search" class="search-field" id="searchInput" placeholder="Enter your product name..." autocomplete="off">
+          <button class="search-btn" id="searchBtn" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+
+        <div class="header-user-actions">
+          <button class="action-btn" id="accountBtn" aria-label="User Account">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+          <button class="action-btn" id="wishlistOpenBtn" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="count" id="wishlistCount">0</span>
+          </button>
+          <button class="action-btn" id="cartOpenBtn" aria-label="Shopping Bag">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESKTOP NAVIGATION -->
+    <nav class="desktop-navigation-menu">
+      <div class="container">
+        <ul class="desktop-menu-category-list">
+          <li class="menu-category">
+            <a href="#top" class="menu-title" data-filter="all">Home</a>
+          </li>
+
+          <li class="menu-category">
+            <a href="#products" class="menu-title" data-filter="all">Categories</a>
+            <div class="dropdown-panel">
+              <ul class="dropdown-panel-list">
+                <li class="menu-title"><a href="#products" data-filter="all">Electronics</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="watches">Smart Watch</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="watches">Classic Watch</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="all">Laptop</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="all">Camera</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="all">Microphone</a></li>
+                <li class="panel-list-item">
+                  <a href="#products" data-filter="watches">
+                    <img src="./assets/images/banner-2.jpg" alt="Electronics collection" width="250" height="119">
+                  </a>
+                </li>
+              </ul>
+
+              <ul class="dropdown-panel-list">
+                <li class="menu-title"><a href="#products" data-filter="jacket">Men's</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="shirt">Formal</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="shorts">Casual</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="shoes">Sports</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="jacket">Jacket</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="belt">Accessories</a></li>
+                <li class="panel-list-item">
+                  <a href="#products" data-filter="jacket">
+                    <img src="./assets/images/banner-3.jpg" alt="Men's fashion" width="250" height="119">
+                  </a>
+                </li>
+              </ul>
+
+              <ul class="dropdown-panel-list">
+                <li class="menu-title"><a href="#products" data-filter="skirt">Women's</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="skirt">Formal</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="clothes">Casual</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="perfume">Perfume</a></li>
+                <li class="panel-list-item"><a href="#deal">Cosmetics</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="party-wear">Party Wear</a></li>
+                <li class="panel-list-item">
+                  <a href="#products" data-filter="skirt">
+                    <img src="./assets/images/banner-1.jpg" alt="Women's fashion" width="250" height="119">
+                  </a>
+                </li>
+              </ul>
+
+              <ul class="dropdown-panel-list">
+                <li class="menu-title"><a href="#products" data-filter="watches">Accessories</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="watches">Smart Watch</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="jewelry">Earrings</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="belt">Leather Belt</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="hat">Winter Hats</a></li>
+                <li class="panel-list-item"><a href="#products" data-filter="shoes">Footwear</a></li>
+                <li class="panel-list-item">
+                  <a href="#products" data-filter="all">
+                    <img src="./assets/images/cta-banner.jpg" alt="Summer collection" width="250" height="119">
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="menu-category">
+            <a href="#products" class="menu-title" data-filter="jacket">Men's</a>
+            <ul class="dropdown-list">
+              <li class="dropdown-item"><a href="#products" data-filter="shirt">Shirt</a></li>
+              <li class="dropdown-item"><a href="#products" data-filter="shorts">Shorts &amp; Jeans</a></li>
+              <li class="dropdown-item"><a href="#products" data-filter="shoes">Safety Shoes</a></li>
+              <li class="dropdown-item"><a href="#products" data-filter="belt">Belt &amp; Wallet</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-category">
+            <a href="#products" class="menu-title" data-filter="skirt">Women's</a>
+            <ul class="dropdown-list">
+              <li class="dropdown-item"><a href="#products" data-filter="skirt">Dress &amp; Skirt</a></li>
+              <li class="dropdown-item"><a href="#products" data-filter="jewelry">Earrings</a></li>
+              <li class="dropdown-item"><a href="#products" data-filter="jewelry">Necklace</a></li>
+              <li class="dropdown-item"><a href="#deal">Body Care Kit</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-category">
+            <a href="#products" class="menu-title" data-filter="jewelry">Jewelry</a>
+            <ul class="dropdown-list">
+              <li class="dropdown-item"><a href="#products" data-filter="jewelry">Earrings</a></li>
+              <li class="dropdown-item"><a href="#products" data-filter="jewelry">Couple Rings</a></li>
+              <li class="dropdown-item"><a href="#products" data-filter="jewelry">Necklace</a></li>
+              <li class="dropdown-item"><a href="#products" data-filter="jewelry">Bracelets</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-category">
+            <a href="#products" class="menu-title" data-filter="perfume">Perfume</a>
+            <ul class="dropdown-list">
+              <li class="dropdown-item"><a href="#products" data-filter="perfume">Clothes Perfume</a></li>
+              <li class="dropdown-item"><a href="#products" data-filter="perfume">Deodorant</a></li>
+              <li class="dropdown-item"><a href="#products" data-filter="perfume">Flower Fragrance</a></li>
+              <li class="dropdown-item"><a href="#products" data-filter="perfume">Air Freshener</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-category">
+            <a href="#blog" class="menu-title">Blog</a>
+          </li>
+
+          <li class="menu-category">
+            <a href="#deal" class="menu-title">Hot Offers</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <div class="mobile-bottom-navigation">
+      <button class="action-btn" data-mobile-menu-open-btn aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <button class="action-btn" id="mobileCartOpenBtn" aria-label="Shopping Bag">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="count" id="mobileCartCount">0</span>
+      </button>
+
+      <button class="action-btn" id="mobileHomeBtn" aria-label="Home">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </button>
+
+      <button class="action-btn" id="mobileWishOpenBtn" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="count" id="mobileWishCount">0</span>
+      </button>
+
+      <button class="action-btn" data-mobile-menu-open-btn aria-label="Categories">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </button>
+    </div>
+
+    <!-- MOBILE NAVIGATION DRAWER -->
+    <nav class="mobile-navigation-menu has-scrollbar" data-mobile-menu>
+      <div class="menu-top">
+        <h2 class="menu-title">Menu</h2>
+        <button class="menu-close-btn" data-mobile-menu-close-btn aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <ul class="mobile-menu-category-list">
+        <li class="menu-category">
+          <a href="#top" class="menu-title" data-filter="all">Home</a>
+        </li>
+
+        <li class="menu-category">
+          <button class="accordion-menu" data-accordion-btn>
+            <p class="menu-title">Men's</p>
+            <div>
+              <span class="add-icon">+</span>
+              <span class="remove-icon">−</span>
+            </div>
+          </button>
+          <ul class="submenu-category-list" data-accordion>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="shirt">Shirt</a></li>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="shorts">Shorts &amp; Jeans</a></li>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="shoes">Safety Shoes</a></li>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="belt">Wallet &amp; Belt</a></li>
+          </ul>
+        </li>
+
+        <li class="menu-category">
+          <button class="accordion-menu" data-accordion-btn>
+            <p class="menu-title">Women's</p>
+            <div>
+              <span class="add-icon">+</span>
+              <span class="remove-icon">−</span>
+            </div>
+          </button>
+          <ul class="submenu-category-list" data-accordion>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="skirt">Dress &amp; Frock</a></li>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="jewelry">Earrings</a></li>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="jewelry">Necklace</a></li>
+            <li class="submenu-category"><a href="#deal" class="submenu-title">Makeup &amp; Care Kit</a></li>
+          </ul>
+        </li>
+
+        <li class="menu-category">
+          <button class="accordion-menu" data-accordion-btn>
+            <p class="menu-title">Jewelry</p>
+            <div>
+              <span class="add-icon">+</span>
+              <span class="remove-icon">−</span>
+            </div>
+          </button>
+          <ul class="submenu-category-list" data-accordion>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="jewelry">Earrings</a></li>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="jewelry">Couple Rings</a></li>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="jewelry">Necklace</a></li>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="jewelry">Bracelets</a></li>
+          </ul>
+        </li>
+
+        <li class="menu-category">
+          <button class="accordion-menu" data-accordion-btn>
+            <p class="menu-title">Perfume</p>
+            <div>
+              <span class="add-icon">+</span>
+              <span class="remove-icon">−</span>
+            </div>
+          </button>
+          <ul class="submenu-category-list" data-accordion>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="perfume">Clothes Perfume</a></li>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="perfume">Deodorant</a></li>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="perfume">Flower Fragrance</a></li>
+            <li class="submenu-category"><a href="#products" class="submenu-title" data-filter="perfume">Air Freshener</a></li>
+          </ul>
+        </li>
+
+        <li class="menu-category">
+          <a href="#blog" class="menu-title">Blog</a>
+        </li>
+
+        <li class="menu-category">
+          <a href="#deal" class="menu-title">Hot Offers</a>
+        </li>
+      </ul>
+
+      <div class="menu-bottom">
+        <ul class="menu-category-list">
+          <li class="menu-category">
+            <button class="accordion-menu" data-accordion-btn>
+              <p class="menu-title">Language</p>
+              <span class="caret-back">▾</span>
+            </button>
+            <ul class="submenu-category-list" data-accordion>
+              <li class="submenu-category"><a href="#top" class="submenu-title">English</a></li>
+              <li class="submenu-category"><a href="#top" class="submenu-title">Español</a></li>
+              <li class="submenu-category"><a href="#top" class="submenu-title">Français</a></li>
+            </ul>
+          </li>
+          <li class="menu-category">
+            <button class="accordion-menu" data-accordion-btn>
+              <p class="menu-title">Currency</p>
+              <span class="caret-back">▾</span>
+            </button>
+            <ul class="submenu-category-list" data-accordion>
+              <li class="submenu-category"><a href="#top" class="submenu-title" data-currency="usd">USD $</a></li>
+              <li class="submenu-category"><a href="#top" class="submenu-title" data-currency="eur">EUR €</a></li>
+              <li class="submenu-category"><a href="#top" class="submenu-title" data-currency="inr">INR ₹</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <ul class="menu-social-container">
+          <li><a href="#top" class="social-link" aria-label="Facebook">FB</a></li>
+          <li><a href="#top" class="social-link" aria-label="Twitter">TW</a></li>
+          <li><a href="#top" class="social-link" aria-label="Instagram">IG</a></li>
+          <li><a href="#top" class="social-link" aria-label="LinkedIn">IN</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- HERO BANNER -->
+    <div class="banner">
+      <div class="container">
+        <div class="slider-wrapper">
+          <div class="slider-container has-scrollbar" id="heroSlider">
+            <div class="slider-item">
+              <img src="./assets/images/banner-1.jpg" alt="women's latest fashion sale" class="banner-img">
+              <div class="banner-content">
+                <p class="banner-subtitle">Trending item</p>
+                <h2 class="banner-title">Women's latest fashion sale</h2>
+                <p class="banner-text">
+                  starting at <b data-price="20">$ 20.00</b>
+                </p>
+                <a href="#products" class="banner-btn" data-filter="clothes">Shop now</a>
+              </div>
+            </div>
+
+            <div class="slider-item">
+              <img src="./assets/images/banner-2.jpg" alt="modern sunglasses" class="banner-img">
+              <div class="banner-content">
+                <p class="banner-subtitle">Trending accessories</p>
+                <h2 class="banner-title">Modern sunglasses</h2>
+                <p class="banner-text">
+                  starting at <b data-price="15">$ 15.00</b>
+                </p>
+                <a href="#products" class="banner-btn" data-filter="all">Shop now</a>
+              </div>
+            </div>
+
+            <div class="slider-item">
+              <img src="./assets/images/banner-3.jpg" alt="new fashion summer sale" class="banner-img">
+              <div class="banner-content">
+                <p class="banner-subtitle">Sale Offer</p>
+                <h2 class="banner-title">New fashion summer sale</h2>
+                <p class="banner-text">
+                  starting at <b data-price="29.99">$ 29.99</b>
+                </p>
+                <a href="#products" class="banner-btn" data-filter="skirt">Shop now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-dots" id="heroDots" aria-label="Banner slide controls">
+            <button class="slider-dot active" data-slide="0" aria-label="Slide 1"></button>
+            <button class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
+            <button class="slider-dot" data-slide="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY STRIP -->
+    <div class="category">
+      <div class="container">
+        <div class="category-item-container has-scrollbar">
+          <div class="category-item">
+            <div class="category-img-box">
+              <img src="./assets/images/icons/dress.svg" alt="dress & frock" width="30">
+            </div>
+            <div class="category-content-box">
+              <div class="category-content-flex">
+                <h3 class="category-item-title">Dress &amp; frock</h3>
+                <p class="category-item-amount">(53)</p>
+              </div>
+              <a href="#products" class="category-btn" data-filter="skirt">Show all</a>
+            </div>
+          </div>
+
+          <div class="category-item">
+            <div class="category-img-box">
+              <img src="./assets/images/icons/coat.svg" alt="winter wear" width="30">
+            </div>
+            <div class="category-content-box">
+              <div class="category-content-flex">
+                <h3 class="category-item-title">Winter wear</h3>
+                <p class="category-item-amount">(58)</p>
+              </div>
+              <a href="#products" class="category-btn" data-filter="jacket">Show all</a>
+            </div>
+          </div>
+
+          <div class="category-item">
+            <div class="category-img-box">
+              <img src="./assets/images/icons/glasses.svg" alt="glasses & lens" width="30">
+            </div>
+            <div class="category-content-box">
+              <div class="category-content-flex">
+                <h3 class="category-item-title">Glasses &amp; lens</h3>
+                <p class="category-item-amount">(68)</p>
+              </div>
+              <a href="#products" class="category-btn" data-filter="all">Show all</a>
+            </div>
+          </div>
+
+          <div class="category-item">
+            <div class="category-img-box">
+              <img src="./assets/images/icons/shorts.svg" alt="shorts & jeans" width="30">
+            </div>
+            <div class="category-content-box">
+              <div class="category-content-flex">
+                <h3 class="category-item-title">Shorts &amp; jeans</h3>
+                <p class="category-item-amount">(84)</p>
+              </div>
+              <a href="#products" class="category-btn" data-filter="shorts">Show all</a>
+            </div>
+          </div>
+
+          <div class="category-item">
+            <div class="category-img-box">
+              <img src="./assets/images/icons/tee.svg" alt="t-shirts" width="30">
+            </div>
+            <div class="category-content-box">
+              <div class="category-content-flex">
+                <h3 class="category-item-title">T-shirts</h3>
+                <p class="category-item-amount">(35)</p>
+              </div>
+              <a href="#products" class="category-btn" data-filter="shirt">Show all</a>
+            </div>
+          </div>
+
+          <div class="category-item">
+            <div class="category-img-box">
+              <img src="./assets/images/icons/jacket.svg" alt="jacket" width="30">
+            </div>
+            <div class="category-content-box">
+              <div class="category-content-flex">
+                <h3 class="category-item-title">Jacket</h3>
+                <p class="category-item-amount">(16)</p>
+              </div>
+              <a href="#products" class="category-btn" data-filter="jacket">Show all</a>
+            </div>
+          </div>
+
+          <div class="category-item">
+            <div class="category-img-box">
+              <img src="./assets/images/icons/watch.svg" alt="watch" width="30">
+            </div>
+            <div class="category-content-box">
+              <div class="category-content-flex">
+                <h3 class="category-item-title">Watch</h3>
+                <p class="category-item-amount">(27)</p>
+              </div>
+              <a href="#products" class="category-btn" data-filter="watches">Show all</a>
+            </div>
+          </div>
+
+          <div class="category-item">
+            <div class="category-img-box">
+              <img src="./assets/images/icons/hat.svg" alt="hat & caps" width="30">
+            </div>
+            <div class="category-content-box">
+              <div class="category-content-flex">
+                <h3 class="category-item-title">Hat &amp; caps</h3>
+                <p class="category-item-amount">(39)</p>
+              </div>
+              <a href="#products" class="category-btn" data-filter="hat">Show all</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT SECTION -->
+    <div class="product-container">
+      <div class="container">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar has-scrollbar" data-mobile-menu>
+          <div class="sidebar-category">
+            <div class="sidebar-top">
+              <h2 class="sidebar-title">Category</h2>
+              <button class="sidebar-close-btn" data-mobile-menu-close-btn aria-label="Close sidebar">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <ul class="sidebar-menu-category-list">
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn>
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/dress.svg" alt="clothes" width="20" height="20" class="menu-title-img">
+                    <p class="menu-title">Clothes</p>
+                  </div>
+                  <div>
+                    <span class="add-icon">+</span>
+                    <span class="remove-icon">−</span>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="shirt"><p class="product-name">Shirt</p><data value="300" class="stock" title="Available Stock">300</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="shorts"><p class="product-name">Shorts &amp; jeans</p><data value="60" class="stock" title="Available Stock">60</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="jacket"><p class="product-name">Jacket</p><data value="50" class="stock" title="Available Stock">50</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="skirt"><p class="product-name">Dress &amp; frock</p><data value="87" class="stock" title="Available Stock">87</data></a></li>
+                </ul>
+              </li>
+
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn>
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/shoes.svg" alt="footwear" class="menu-title-img" width="20" height="20">
+                    <p class="menu-title">Footwear</p>
+                  </div>
+                  <div>
+                    <span class="add-icon">+</span>
+                    <span class="remove-icon">−</span>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="shoes"><p class="product-name">Sports</p><data value="45" class="stock" title="Available Stock">45</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="shoes"><p class="product-name">Formal</p><data value="75" class="stock" title="Available Stock">75</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="shoes"><p class="product-name">Casual</p><data value="35" class="stock" title="Available Stock">35</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="shoes"><p class="product-name">Safety Shoes</p><data value="26" class="stock" title="Available Stock">26</data></a></li>
+                </ul>
+              </li>
+
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn>
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/jewelry.svg" alt="jewelry" class="menu-title-img" width="20" height="20">
+                    <p class="menu-title">Jewelry</p>
+                  </div>
+                  <div>
+                    <span class="add-icon">+</span>
+                    <span class="remove-icon">−</span>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="jewelry"><p class="product-name">Earrings</p><data value="46" class="stock" title="Available Stock">46</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="jewelry"><p class="product-name">Couple Rings</p><data value="73" class="stock" title="Available Stock">73</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="jewelry"><p class="product-name">Necklace</p><data value="61" class="stock" title="Available Stock">61</data></a></li>
+                </ul>
+              </li>
+
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn>
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/perfume.svg" alt="perfume" class="menu-title-img" width="20" height="20">
+                    <p class="menu-title">Perfume</p>
+                  </div>
+                  <div>
+                    <span class="add-icon">+</span>
+                    <span class="remove-icon">−</span>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="perfume"><p class="product-name">Clothes Perfume</p><data value="12" class="stock" title="Available Stock">12 pcs</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="perfume"><p class="product-name">Deodorant</p><data value="60" class="stock" title="Available Stock">60 pcs</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="perfume"><p class="product-name">Jacket Perfume</p><data value="50" class="stock" title="Available Stock">50 pcs</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="perfume"><p class="product-name">Dress Perfume</p><data value="87" class="stock" title="Available Stock">87 pcs</data></a></li>
+                </ul>
+              </li>
+
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn>
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/cosmetics.svg" alt="cosmetics" class="menu-title-img" width="20" height="20">
+                    <p class="menu-title">Cosmetics</p>
+                  </div>
+                  <div>
+                    <span class="add-icon">+</span>
+                    <span class="remove-icon">−</span>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#deal" class="sidebar-submenu-title"><p class="product-name">Shampoo</p><data value="68" class="stock" title="Available Stock">68</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#deal" class="sidebar-submenu-title"><p class="product-name">Sunscreen</p><data value="46" class="stock" title="Available Stock">46</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#deal" class="sidebar-submenu-title"><p class="product-name">Body Wash</p><data value="79" class="stock" title="Available Stock">79</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#deal" class="sidebar-submenu-title"><p class="product-name">Makeup Kit</p><data value="23" class="stock" title="Available Stock">23</data></a></li>
+                </ul>
+              </li>
+
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn>
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/glasses.svg" alt="glasses" class="menu-title-img" width="20" height="20">
+                    <p class="menu-title">Glasses</p>
+                  </div>
+                  <div>
+                    <span class="add-icon">+</span>
+                    <span class="remove-icon">−</span>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="all"><p class="product-name">Sunglasses</p><data value="50" class="stock" title="Available Stock">50</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="all"><p class="product-name">Lenses</p><data value="48" class="stock" title="Available Stock">48</data></a></li>
+                </ul>
+              </li>
+
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn>
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/bag.svg" alt="bags" class="menu-title-img" width="20" height="20">
+                    <p class="menu-title">Bags</p>
+                  </div>
+                  <div>
+                    <span class="add-icon">+</span>
+                    <span class="remove-icon">−</span>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="all"><p class="product-name">Shopping Bag</p><data value="62" class="stock" title="Available Stock">62</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="all"><p class="product-name">Gym Backpack</p><data value="35" class="stock" title="Available Stock">35</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="all"><p class="product-name">Purse</p><data value="80" class="stock" title="Available Stock">80</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#products" class="sidebar-submenu-title" data-filter="belt"><p class="product-name">Wallet</p><data value="75" class="stock" title="Available Stock">75</data></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="product-showcase">
+            <h3 class="showcase-heading">best sellers</h3>
+            <div class="showcase-wrapper">
+              <div class="showcase-container" id="bestSellersContainer"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT MAIN BOX -->
+        <div class="product-box">
+
+          <!-- PRODUCT MINIMAL: NEW ARRIVALS / TRENDING / TOP RATED -->
+          <div class="product-minimal">
+            <div class="product-showcase">
+              <h2 class="title">New Arrivals</h2>
+              <div class="showcase-wrapper has-scrollbar" id="newArrivalsWrapper"></div>
+            </div>
+
+            <div class="product-showcase">
+              <h2 class="title">Trending</h2>
+              <div class="showcase-wrapper has-scrollbar" id="trendingWrapper"></div>
+            </div>
+
+            <div class="product-showcase">
+              <h2 class="title">Top Rated</h2>
+              <div class="showcase-wrapper has-scrollbar" id="topRatedWrapper"></div>
+            </div>
+          </div>
+
+          <!-- PRODUCT FEATURED: DEAL OF THE DAY -->
+          <div class="product-featured" id="deal">
+            <h2 class="title">Deal of the day</h2>
+            <div class="showcase-wrapper has-scrollbar">
+              <div class="showcase-container">
+                <div class="showcase">
+                  <div class="showcase-banner">
+                    <img src="./assets/images/products/shampoo.jpg" alt="shampoo, conditioner &amp; facewash packs" class="showcase-img">
+                  </div>
+                  <div class="showcase-content">
+                    <div class="showcase-rating" data-stars="3"></div>
+                    <a href="#deal"><h3 class="showcase-title">shampoo, conditioner &amp; facewash packs</h3></a>
+                    <p class="showcase-desc">
+                      Botanical cleansing trio formulated with soothing rose extract and vitamin B5 for daily salon-grade hydration.
+                    </p>
+                    <div class="price-box">
+                      <p class="price" data-price="150">$150.00</p>
+                      <del data-price="200">$200.00</del>
+                    </div>
+                    <button class="add-cart-btn" data-add-featured="deal-1">add to cart</button>
+                    <div class="showcase-status">
+                      <div class="wrapper">
+                        <p>already sold: <b>20</b></p>
+                        <p>available: <b>40</b></p>
+                      </div>
+                      <div class="showcase-status-bar"></div>
+                    </div>
+                    <div class="countdown-box">
+                      <p class="countdown-desc">Hurry Up! Offer ends in:</p>
+                      <div class="countdown" data-countdown>
+                        <div class="countdown-content"><p class="display-number" data-cd="days">360</p><p class="display-text">Days</p></div>
+                        <div class="countdown-content"><p class="display-number" data-cd="hours">24</p><p class="display-text">Hours</p></div>
+                        <div class="countdown-content"><p class="display-number" data-cd="min">59</p><p class="display-text">Min</p></div>
+                        <div class="countdown-content"><p class="display-number" data-cd="sec">00</p><p class="display-text">Sec</p></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase-container">
+                <div class="showcase">
+                  <div class="showcase-banner">
+                    <img src="./assets/images/products/jewellery-1.svg" alt="Rose Gold diamonds Earring" class="showcase-img">
+                  </div>
+                  <div class="showcase-content">
+                    <div class="showcase-rating" data-stars="4"></div>
+                    <h3 class="showcase-title">
+                      <a href="#deal" class="showcase-title">Rose Gold diamonds Earring</a>
+                    </h3>
+                    <p class="showcase-desc">
+                      Hand-finished 18k rose gold drop earrings with precision-cut crystal facets designed for timeless evening elegance.
+                    </p>
+                    <div class="price-box">
+                      <p class="price" data-price="1990">$1990.00</p>
+                      <del data-price="2000">$2000.00</del>
+                    </div>
+                    <button class="add-cart-btn" data-add-featured="deal-2">add to cart</button>
+                    <div class="showcase-status">
+                      <div class="wrapper">
+                        <p>already sold: <b>15</b></p>
+                        <p>available: <b>40</b></p>
+                      </div>
+                      <div class="showcase-status-bar" style="--bar-w: 38%"></div>
+                    </div>
+                    <div class="countdown-box">
+                      <p class="countdown-desc">Hurry Up! Offer ends in:</p>
+                      <div class="countdown" data-countdown>
+                        <div class="countdown-content"><p class="display-number" data-cd="days">360</p><p class="display-text">Days</p></div>
+                        <div class="countdown-content"><p class="display-number" data-cd="hours">24</p><p class="display-text">Hours</p></div>
+                        <div class="countdown-content"><p class="display-number" data-cd="min">59</p><p class="display-text">Min</p></div>
+                        <div class="countdown-content"><p class="display-number" data-cd="sec">00</p><p class="display-text">Sec</p></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUCT GRID: NEW PRODUCTS -->
+          <div class="product-main" id="products">
+            <div class="product-main-header">
+              <h2 class="title">New Products</h2>
+              <div class="active-filter-bar" id="activeFilterBar" hidden>
+                <span id="activeFilterText"></span>
+                <button type="button" class="clear-filter-btn" id="clearFilterBtn">Show All</button>
+              </div>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS, CTA & SERVICES -->
+    <div>
+      <div class="container">
+        <div class="testimonials-box">
+
+          <!-- TESTIMONIAL -->
+          <div class="testimonial">
+            <h2 class="title">testimonial</h2>
+            <div class="testimonial-card">
+              <img src="./assets/images/testimonial-1.jpg" alt="alan doe" class="testimonial-banner" width="80" height="80">
+              <p class="testimonial-name">Alan Doe</p>
+              <p class="testimonial-title">CEO &amp; Founder Invision</p>
+              <img src="./assets/images/icons/quotes.svg" alt="quotation" class="quotation-img" width="26">
+              <p class="testimonial-desc">
+                Exceptional curation, crisp tailoring, and rapid worldwide shipping—Shivam Mart has become our go-to storefront for seasonal wardrobe staples.
+              </p>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="cta-container">
+            <img src="./assets/images/cta-banner.jpg" alt="summer collection" class="cta-banner">
+            <a href="#products" class="cta-content" data-filter="all">
+              <p class="discount">25% Discount</p>
+              <h2 class="cta-title">Summer collection</h2>
+              <p class="cta-text">Starting @ <span data-price="10">$10</span></p>
+              <button class="cta-btn" type="button">Shop now</button>
+            </a>
+          </div>
+
+          <!-- SERVICE -->
+          <div class="service">
+            <h2 class="title">Our Services</h2>
+            <div class="service-container">
+              <a href="#products" class="service-item">
+                <div class="service-icon">
+                  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 20h20M4 17l2-7h12l2 7"/><path d="M8 10V6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v4"/><path d="M12 5V2"/></svg>
+                </div>
+                <div class="service-content">
+                  <h3 class="service-title">Worldwide Delivery</h3>
+                  <p class="service-desc">For Order Over <span data-price="100">$100</span></p>
+                </div>
+              </a>
+
+              <a href="#products" class="service-item">
+                <div class="service-icon">
+                  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                </div>
+                <div class="service-content">
+                  <h3 class="service-title">Next Day delivery</h3>
+                  <p class="service-desc">UK Orders Only</p>
+                </div>
+              </a>
+
+              <a href="#footer" class="service-item">
+                <div class="service-icon">
+                  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="service-content">
+                  <h3 class="service-title">Best Online Support</h3>
+                  <p class="service-desc">Hours: 8AM - 11PM</p>
+                </div>
+              </a>
+
+              <a href="#footer" class="service-item">
+                <div class="service-icon">
+                  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+                </div>
+                <div class="service-content">
+                  <h3 class="service-title">Return Policy</h3>
+                  <p class="service-desc">Easy &amp; Free Return</p>
+                </div>
+              </a>
+
+              <a href="#deal" class="service-item">
+                <div class="service-icon">
+                  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>
+                </div>
+                <div class="service-content">
+                  <h3 class="service-title">30% money back</h3>
+                  <p class="service-desc">For Order Over <span data-price="100">$100</span></p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOG -->
+    <div class="blog" id="blog">
+      <div class="container">
+        <div class="blog-container has-scrollbar">
+          <div class="blog-card">
+            <a href="#blog"><img src="./assets/images/blog-1.jpg" alt="Clothes Retail KPIs 2021 Guide for Clothes Executives" width="300" class="blog-banner"></a>
+            <div class="blog-content">
+              <a href="#blog" class="blog-category">Fashion</a>
+              <a href="#blog"><h3 class="blog-title">Clothes Retail KPIs 2021 Guide for Clothes Executives.</h3></a>
+              <p class="blog-meta">By <cite>Mr Admin</cite> / <time datetime="2022-04-06">Apr 06, 2022</time></p>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <a href="#blog"><img src="./assets/images/blog-2.jpg" alt="Curbside fashion Trends: How to Win the Pickup Battle." class="blog-banner" width="300"></a>
+            <div class="blog-content">
+              <a href="#blog" class="blog-category">Clothes</a>
+              <h3><a href="#blog" class="blog-title">Curbside fashion Trends: How to Win the Pickup Battle.</a></h3>
+              <p class="blog-meta">By <cite>Mr Robin</cite> / <time datetime="2022-01-18">Jan 18, 2022</time></p>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <a href="#blog"><img src="./assets/images/blog-3.jpg" alt="EBT vendors: Claim Your Share of SNAP Online Revenue." class="blog-banner" width="300"></a>
+            <div class="blog-content">
+              <a href="#blog" class="blog-category">Shoes</a>
+              <h3><a href="#blog" class="blog-title">EBT vendors: Claim Your Share of SNAP Online Revenue.</a></h3>
+              <p class="blog-meta">By <cite>Mr Selsa</cite> / <time datetime="2022-02-10">Feb 10, 2022</time></p>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <a href="#blog"><img src="./assets/images/blog-4.jpg" alt="Curbside fashion Trends: How to Win the Pickup Battle." class="blog-banner" width="300"></a>
+            <div class="blog-content">
+              <a href="#blog" class="blog-category">Electronics</a>
+              <h3><a href="#blog" class="blog-title">Curbside fashion Trends: How to Win the Pickup Battle.</a></h3>
+              <p class="blog-meta">By <cite>Mr Pawar</cite> / <time datetime="2022-03-15">Mar 15, 2022</time></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-category">
+      <div class="container">
+        <h2 class="footer-category-title">Brand directory</h2>
+
+        <div class="footer-category-box">
+          <h3 class="category-box-title">Fashion :</h3>
+          <a href="#products" class="footer-category-link" data-filter="shirt">T-shirt</a>
+          <a href="#products" class="footer-category-link" data-filter="shirt">Shirts</a>
+          <a href="#products" class="footer-category-link" data-filter="shorts">shorts &amp; jeans</a>
+          <a href="#products" class="footer-category-link" data-filter="jacket">jacket</a>
+          <a href="#products" class="footer-category-link" data-filter="skirt">dress &amp; frock</a>
+          <a href="#products" class="footer-category-link" data-filter="clothes">innerwear</a>
+          <a href="#products" class="footer-category-link" data-filter="clothes">hosiery</a>
+        </div>
+
+        <div class="footer-category-box">
+          <h3 class="category-box-title">footwear :</h3>
+          <a href="#products" class="footer-category-link" data-filter="shoes">sport</a>
+          <a href="#products" class="footer-category-link" data-filter="shoes">formal</a>
+          <a href="#products" class="footer-category-link" data-filter="shoes">Boots</a>
+          <a href="#products" class="footer-category-link" data-filter="shoes">casual</a>
+          <a href="#products" class="footer-category-link" data-filter="shoes">cowboy shoes</a>
+          <a href="#products" class="footer-category-link" data-filter="shoes">safety shoes</a>
+          <a href="#products" class="footer-category-link" data-filter="party-wear">Party wear shoes</a>
+          <a href="#products" class="footer-category-link" data-filter="shoes">Branded</a>
+          <a href="#products" class="footer-category-link" data-filter="shoes">Firstcopy</a>
+          <a href="#products" class="footer-category-link" data-filter="shoes">Long shoes</a>
+        </div>
+
+        <div class="footer-category-box">
+          <h3 class="category-box-title">jewellery :</h3>
+          <a href="#products" class="footer-category-link" data-filter="jewelry">Necklace</a>
+          <a href="#products" class="footer-category-link" data-filter="jewelry">Earrings</a>
+          <a href="#products" class="footer-category-link" data-filter="jewelry">Couple rings</a>
+          <a href="#products" class="footer-category-link" data-filter="jewelry">Pendants</a>
+          <a href="#products" class="footer-category-link" data-filter="jewelry">Crystal</a>
+          <a href="#products" class="footer-category-link" data-filter="jewelry">Bangles</a>
+          <a href="#products" class="footer-category-link" data-filter="jewelry">bracelets</a>
+          <a href="#products" class="footer-category-link" data-filter="jewelry">nosepin</a>
+          <a href="#products" class="footer-category-link" data-filter="jewelry">chain</a>
+        </div>
+
+        <div class="footer-category-box">
+          <h3 class="category-box-title">cosmetics :</h3>
+          <a href="#deal" class="footer-category-link">Shampoo</a>
+          <a href="#deal" class="footer-category-link">Bodywash</a>
+          <a href="#deal" class="footer-category-link">Facewash</a>
+          <a href="#deal" class="footer-category-link">makeup kit</a>
+          <a href="#deal" class="footer-category-link">liner</a>
+          <a href="#deal" class="footer-category-link">lipstick</a>
+          <a href="#products" class="footer-category-link" data-filter="perfume">perfume</a>
+          <a href="#deal" class="footer-category-link">Body soap</a>
+          <a href="#deal" class="footer-category-link">scrub</a>
+          <a href="#deal" class="footer-category-link">hair gel</a>
+          <a href="#deal" class="footer-category-link">hair colors</a>
+          <a href="#deal" class="footer-category-link">sunscreen</a>
+          <a href="#deal" class="footer-category-link">skin loson</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-nav">
+      <div class="container">
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Popular Categories</h2></li>
+          <li class="footer-nav-item"><a href="#products" class="footer-nav-link" data-filter="all">Fashion</a></li>
+          <li class="footer-nav-item"><a href="#products" class="footer-nav-link" data-filter="watches">Electronic</a></li>
+          <li class="footer-nav-item"><a href="#deal" class="footer-nav-link">Cosmetic</a></li>
+          <li class="footer-nav-item"><a href="#deal" class="footer-nav-link">Health</a></li>
+          <li class="footer-nav-item"><a href="#products" class="footer-nav-link" data-filter="watches">Watches</a></li>
+        </ul>
+
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Products</h2></li>
+          <li class="footer-nav-item"><a href="#deal" class="footer-nav-link">Prices drop</a></li>
+          <li class="footer-nav-item"><a href="#products" class="footer-nav-link" data-filter="all">New products</a></li>
+          <li class="footer-nav-item"><a href="#products" class="footer-nav-link" data-filter="shoes">Best sales</a></li>
+          <li class="footer-nav-item"><a href="#footer" class="footer-nav-link">Contact us</a></li>
+          <li class="footer-nav-item"><a href="#top" class="footer-nav-link">Sitemap</a></li>
+        </ul>
+
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Our Company</h2></li>
+          <li class="footer-nav-item"><a href="#footer" class="footer-nav-link">Delivery</a></li>
+          <li class="footer-nav-item"><a href="#footer" class="footer-nav-link">Legal Notice</a></li>
+          <li class="footer-nav-item"><a href="#footer" class="footer-nav-link">Terms and conditions</a></li>
+          <li class="footer-nav-item"><a href="#footer" class="footer-nav-link">About us</a></li>
+          <li class="footer-nav-item"><a href="#footer" class="footer-nav-link">Secure payment</a></li>
+        </ul>
+
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Services</h2></li>
+          <li class="footer-nav-item"><a href="#deal" class="footer-nav-link">Prices drop</a></li>
+          <li class="footer-nav-item"><a href="#products" class="footer-nav-link">New products</a></li>
+          <li class="footer-nav-item"><a href="#products" class="footer-nav-link">Best sales</a></li>
+          <li class="footer-nav-item"><a href="#footer" class="footer-nav-link">Contact us</a></li>
+          <li class="footer-nav-item"><a href="#top" class="footer-nav-link">Sitemap</a></li>
+        </ul>
+
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Contact</h2></li>
+          <li class="footer-nav-item flex">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <address class="content">419 State 414 Rte Beaver Dams, New York(NY), 14812, USA</address>
+          </li>
+          <li class="footer-nav-item flex">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <a href="tel:+607936-8058" class="footer-nav-link">(607) 936-8058</a>
+          </li>
+          <li class="footer-nav-item flex">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <a href="mailto:example@gmail.com" class="footer-nav-link">example@gmail.com</a>
+          </li>
+        </ul>
+
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Follow Us</h2></li>
+          <li>
+            <ul class="social-link">
+              <li class="footer-nav-item"><a href="#top" class="footer-nav-link">Facebook</a></li>
+              <li class="footer-nav-item"><a href="#top" class="footer-nav-link">Twitter</a></li>
+              <li class="footer-nav-item"><a href="#top" class="footer-nav-link">Instagram</a></li>
+              <li class="footer-nav-item"><a href="#top" class="footer-nav-link">LinkedIn</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <img src="./assets/images/payment.svg" alt="payment method" class="payment-img">
+        <p class="copyright">
+          Copyright &copy; <a href="#top">Shivam Mart</a> all rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom JS -->
+  <script src="./assets/js/script.js"></script>
+</body>
+
+</html>

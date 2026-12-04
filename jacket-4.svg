@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7c8b6"/>
+      <stop offset="50%" stop-color="#e39d8d"/>
+      <stop offset="100%" stop-color="#b86b5c"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f7fa"/>
+      <stop offset="50%" stop-color="#cfd6df"/>
+      <stop offset="100%" stop-color="#8d99a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="#ffffff"/>
+  
+  <ellipse cx="150" cy="264" rx="78" ry="12" fill="url(#shadow)"/>
+  <path d="M96 62 L124 48 Q150 58 176 48 L204 62 L248 112 L228 192 L208 186 L204 114 L204 246 L96 246 L96 114 L92 186 L72 192 L52 112 Z" fill="#536878" stroke="#34424d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M124 48 L150 86 L176 48 L164 98 L150 86 L136 98 Z" fill="#6d8394" stroke="#34424d" stroke-width="2"/>
+  <path d="M150 86 L150 246" stroke="#cfd6df" stroke-width="4" stroke-linecap="round"/>
+  <path d="M145 100 H155 M145 112 H155 M145 124 H155 M145 136 H155" stroke="#cfd6df" stroke-width="2"/>
+  <rect x="110" y="164" width="26" height="4" rx="2" transform="rotate(-12 110 164)" fill="#cfd6df"/>
+  <rect x="164" y="158" width="26" height="4" rx="2" transform="rotate(12 164 158)" fill="#cfd6df"/>
+  <rect x="96" y="232" width="108" height="14" rx="3" fill="#34424d"/>
+
+</svg>
